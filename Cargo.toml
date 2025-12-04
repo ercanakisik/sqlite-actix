@@ -1,0 +1,45 @@
+[package]
+name = "sqlite-actix"
+version = "0.0.1"
+edition = "2021"
+
+[dependencies]
+actix-web-httpauth = "0.8.2"
+jsonwebtoken = "9.3.0"
+rustls = "0.23.16"
+rustls-pemfile = "2"
+r2d2 = "0.8.10"
+r2d2_sqlite = "0.25.0"
+include_dir = "0.7.4"
+static-files = "0.2.4"
+lazy_static = "1.5.0"
+thiserror = "2.0.2"
+
+[dependencies.actix-web]
+version = "4.9.0"
+features = ["rustls-0_23"]
+
+[dependencies.serde]
+version = "1.0"
+features = ["derive"]
+
+[dependencies.rusqlite]
+version = "0.32.1"
+features = ["bundled"]
+
+[dependencies.rusqlite_migration]
+version = "1.3.1"
+features = ["from-directory"]
+
+[build-dependencies]
+static-files = "0.2.4"
+
+[profile.dev]
+incremental = true 
+
+[profile.release]
+codegen-units = 1 
+lto = true 
+opt-level = "s" 
+panic = "abort" 
+strip = true 
